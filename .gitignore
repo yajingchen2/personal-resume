@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# Local credentials and editor caches
+.env
+.env.*
+!.env.example
+.codex/
+.vscode/

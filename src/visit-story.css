@@ -1,0 +1,1068 @@
+/* Dialogue lives directly in the scene: no bubble, panel, border or backdrop. */
+.visit-story {
+  position: absolute;
+  z-index: 5;
+  top: 19%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(580px, 68vw);
+  text-align: center;
+  color: #f4f0df;
+  pointer-events: none;
+}
+.visit-speaker {
+  display: block;
+  margin-bottom: 13px;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: #d4c7a3;
+  text-shadow:
+    0 1px 4px #10150e,
+    0 0 8px #10150e;
+}
+.visit-dialogue {
+  margin: 0;
+  min-height: 2.9em;
+  font-family: Georgia, "Songti SC", "STSong", serif;
+  font-size: clamp(21px, 2vw, 29px);
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: 0.025em;
+  -webkit-text-stroke: 2.8px #202619;
+  paint-order: stroke fill;
+  text-shadow:
+    0 2px 3px #10150ecc,
+    0 0 7px #10150e66;
+}
+.visit-dialogue strong {
+  color: #e5c778;
+  font-weight: 500;
+}
+.visit-caret {
+  color: #e5c778;
+  font-size: 0.65em;
+}
+.visit-dialogue-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin-top: 14px;
+  pointer-events: auto;
+}
+.visit-dialogue-actions button {
+  padding: 8px;
+  border: 0;
+  background: none;
+  color: #e6debf;
+  cursor: pointer;
+  text-shadow: 0 2px 4px #10150e;
+}
+.visit-dialogue-next {
+  font-size: 12px;
+}
+.visit-dialogue-next > span {
+  display: inline-block;
+  padding-left: 8px;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  color: #e5c778;
+  vertical-align: -2px;
+}
+.visit-dialogue-actions .visit-dialogue-skip {
+  font-size: 10px;
+  color: #c0c0a7;
+}
+.visit-progress {
+  display: block;
+  margin-top: 9px;
+  font-size: 10px;
+  color: #c4c9b0;
+  text-shadow: 0 2px 4px #10150e;
+}
+.visit-find-hint {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(470px, 75vw);
+  z-index: 5;
+  text-align: center;
+  color: #e5c778;
+  font-size: 12px;
+  line-height: 1.7;
+  text-shadow: 0 2px 6px #111;
+  pointer-events: none;
+}
+.darkroom-hotspot.story-hint > i {
+  border-color: #e5c778;
+  box-shadow:
+    0 0 0 6px #e5c77822,
+    0 0 18px #e5c77877;
+  animation: story-hint 1.8s ease-in-out infinite;
+}
+.darkroom-hotspot.story-hint > span {
+  opacity: 1;
+  transform: none;
+  color: #e5c778;
+}
+@keyframes story-hint {
+  50% {
+    box-shadow:
+      0 0 0 11px #e5c77811,
+      0 0 22px #e5c77877;
+  }
+}
+
+/* Hash-routed reading pages occupy the same tab, with explicit completion. */
+.visit-page,
+.desk-panel.visit-page {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  contain: layout paint;
+  overscroll-behavior: contain;
+  background: #141811;
+  color: #e3e4d6;
+  box-sizing: border-box;
+  outline: none;
+}
+.visit-page-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #141811f7;
+  padding: 23px clamp(24px, 6vw, 110px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #ced2b51a;
+  font-size: 12px;
+}
+.visit-page-bar > span {
+  color: #a7af9a;
+}
+.visit-page-bar button {
+  color: #daca9d;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.visit-page-body {
+  max-width: 1320px;
+  padding: 70px clamp(24px, 6vw, 110px) 50px;
+  margin: auto;
+}
+.visit-page-heading {
+  margin-bottom: 64px;
+}
+.visit-page-heading > .eyebrow {
+  color: #c3af7b;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+.visit-page-heading h1 {
+  font-size: clamp(42px, 6vw, 82px);
+  line-height: 1.2;
+  margin-top: 17px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  outline: none;
+}
+.visit-page-body p {
+  font-size: 15px;
+  line-height: 1.95;
+  margin-bottom: 20px;
+}
+.visit-page-body .visit-lead {
+  font-size: clamp(23px, 3vw, 34px);
+  line-height: 1.6;
+  margin-bottom: 28px;
+  color: #f0e9ce;
+}
+.visit-page-body h2 {
+  font-weight: 400;
+  font-size: 29px;
+  margin: 52px 0 30px;
+}
+.visit-page-body h3 {
+  font-weight: 500;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.visit-page-body .visit-muted {
+  color: #9da78e;
+  font-size: 13px;
+}
+.visit-profile {
+  display: grid;
+  grid-template-columns: 1fr 0.72fr;
+  gap: 12%;
+  align-items: center;
+}
+.visit-profile > img {
+  width: 100%;
+  height: auto;
+  max-width: 360px;
+  justify-self: end;
+  border-radius: 5px;
+}
+.visit-experiences article {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 25px;
+  border-top: 1px solid #c3c9af26;
+  padding: 25px 0;
+}
+.visit-experiences article > span {
+  color: #b4b99f;
+  font-size: 13px;
+  padding-top: 4px;
+}
+.visit-experiences article p {
+  margin-bottom: 8px;
+}
+.visit-page-body > .visit-skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin: 45px 0;
+}
+.visit-page-body > .visit-skills > article {
+  background: #20271b;
+  border: 1px solid #bbc5a51c;
+  padding: 30px;
+  border-radius: 10px;
+}
+.visit-page-body > .visit-skills > article h2 {
+  margin: 20px 0;
+  font-size: 24px;
+}
+.visit-page-body > .visit-skills > article > span {
+  font-size: 10px;
+  color: #bdac80;
+}
+.visit-page-body > .visit-skills button,
+.visit-text-link {
+  color: #dfce9e;
+  font-size: 13px;
+  border-bottom: 1px solid #dfce9e55;
+  padding: 9px 0;
+  cursor: pointer;
+}
+.visit-facts {
+  display: flex;
+  gap: 60px;
+  margin: 40px 0;
+  padding: 25px 0;
+  border-block: 1px solid #c3c9af26;
+}
+.visit-facts dt {
+  color: #a9b197;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+.visit-facts dd {
+  font-size: 14px;
+}
+.visit-account-notes p {
+  padding: 18px 0;
+  border-bottom: 1px solid #c3c9af1a;
+}
+.visit-account-gallery {
+  columns: 2;
+  column-gap: 28px;
+  margin: 40px 0;
+}
+.visit-account-gallery figure {
+  break-inside: avoid;
+  margin-bottom: 30px;
+}
+.visit-account-gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 5px;
+}
+.visit-account-gallery figcaption {
+  font-size: 11px;
+  color: #adb69d;
+  margin-top: 12px;
+}
+.visit-business-card {
+  margin: 55px 0 30px;
+  padding: 48px;
+  max-width: 660px;
+  border-radius: 10px;
+  color: #394532;
+  background: #d6cdb3;
+  transform: rotate(-1deg);
+  box-shadow: 0 20px 70px #0003;
+}
+.visit-business-card p {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+}
+.visit-business-card h2 {
+  margin: 20px 0 30px;
+  font-size: 35px;
+}
+.visit-business-card a {
+  display: block;
+  font-size: clamp(16px, 2vw, 22px);
+  margin-bottom: 30px;
+  overflow-wrap: anywhere;
+}
+.visit-business-card > span {
+  font-size: 12px;
+}
+.visit-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin: 40px 0 20px;
+  font-size: 13px;
+}
+.visit-contact-actions > * {
+  color: #decea2;
+  cursor: pointer;
+  padding: 10px 0;
+  border-bottom: 1px solid #decea255;
+}
+.visit-page-end {
+  margin-top: 70px;
+  padding-top: 35px;
+  border-top: 1px solid #c3c9af26;
+}
+.visit-page-end > p {
+  color: #aab39b;
+  font-size: 13px;
+}
+.visit-page-end > button {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 15px 24px;
+  color: #29351f;
+  background: #d8d8b7;
+  font-size: 14px;
+  cursor: pointer;
+}
+.desk-panel.visit-archive {
+  padding: 30px max(24px, calc((100vw - 1320px) / 2)) 50px;
+}
+.visit-archive .desk-panel-bar {
+  position: sticky;
+  top: -30px;
+  padding: 22px 0;
+  background: #141811f7;
+  backdrop-filter: none;
+  z-index: 4;
+}
+.visit-archive .desk-panel-heading {
+  padding-top: 35px;
+}
+.visit-archive .desk-panel-footer {
+  padding-top: 40px;
+}
+.visit-archive .desk-panel-footer button {
+  padding: 14px 23px;
+  border-radius: 999px;
+  color: #29351f;
+  background: #d8d8b7;
+}
+@media (max-width: 760px) {
+  .visit-story {
+    top: 15%;
+    width: calc(100% - 74px);
+  }
+  .visit-dialogue {
+    font-size: 20px;
+    line-height: 1.65;
+  }
+  .visit-speaker {
+    font-size: 10px;
+    margin-bottom: 10px;
+  }
+  .visit-dialogue-actions {
+    margin-top: 10px;
+    gap: 12px;
+  }
+  .visit-progress {
+    font-size: 9px;
+  }
+  .visit-page-body {
+    padding-top: 42px;
+  }
+  .visit-page-heading {
+    margin-bottom: 36px;
+  }
+  .visit-profile {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 35px;
+    align-items: stretch;
+  }
+  .visit-profile > img {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+  .visit-page-body > .visit-skills {
+    grid-template-columns: 1fr;
+  }
+  .visit-experiences article {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .visit-account-gallery {
+    columns: 1;
+  }
+  .visit-facts {
+    display: block;
+    margin: 25px 0;
+  }
+  .visit-facts > div + div {
+    margin-top: 25px;
+  }
+  .visit-business-card {
+    padding: 30px 24px;
+  }
+  .visit-find-hint {
+    font-size: 10px;
+  }
+  .visit-page-bar {
+    font-size: 10px;
+    padding-block: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .darkroom-hotspot.story-hint > i {
+    animation: none;
+  }
+}
+
+.darkroom {
+  --room-cursor-locked: url("/assets/cursors/locked.svg") 22 22, not-allowed;
+}
+.visit-order-label {
+  color: #b9bfa7;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.visit-locked-item {
+  opacity: 0.65;
+}
+.visit-locked-item small {
+  color: #ada58c;
+}
+.darkroom .visit-locked-hotspot > i {
+  opacity: 0.45;
+}
+.visit-gate {
+  position: fixed;
+  z-index: 95;
+  top: 19%;
+  width: min(590px, 74vw);
+  animation: visit-gate-in 0.25s ease both;
+}
+.visit-gate .visit-dialogue {
+  -webkit-text-stroke-width: 3px;
+  text-shadow:
+    0 2px 5px #111,
+    0 0 13px #111a;
+}
+@keyframes visit-gate-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .darkroom .darkroom-hotspot.visit-locked-hotspot,
+  .darkroom .room-edge.visit-locked-edge {
+    cursor: var(--room-cursor-locked);
+  }
+}
+@media (max-width: 760px) {
+  .visit-gate {
+    top: 18%;
+    width: calc(100% - 68px);
+  }
+  .visit-order-label {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visit-gate {
+    animation: none;
+  }
+}
+
+/* Edge travel stays at the border so it cannot swallow clicks on the left desk. */
+@media (hover: hover) and (pointer: fine) {
+  .room-edge {
+    width: clamp(80px, 7.5vw, 120px);
+  }
+}
+.darkroom-hotspots {
+  z-index: 5;
+}
+.darkroom-region-menu {
+  z-index: 8;
+}
+
+/* Dialogue is advanced by clicking the scene, with only a game-style arrow cursor. */
+.visit-dialogue-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  cursor:
+    url("/assets/cursors/dialogue.svg") 22 22,
+    pointer;
+}
+.visit-dialogue-hit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  appearance: none;
+  cursor: inherit;
+  outline: none;
+}
+.visit-dialogue-layer > .visit-story {
+  z-index: 2;
+  pointer-events: none;
+}
+.visit-gate-layer {
+  z-index: 95;
+}
+.darkroom[data-speaking="true"] > .darkroom-intro,
+.darkroom[data-speaking="true"] > .darkroom-navigation,
+.darkroom[data-speaking="true"] > .darkroom-hotspots,
+.darkroom[data-speaking="true"] > .darkroom-help,
+.darkroom[data-speaking="true"] > .room-edge,
+.darkroom[data-speaking="true"] > .darkroom-inspector,
+.darkroom[data-speaking="true"] > .room-return-overview {
+  visibility: hidden;
+}
+.darkroom[data-speaking="true"] .darkroom-hotspot {
+  visibility: hidden !important;
+}
+
+/* About: lightweight reading feedback inside the page's own scroll container. */
+.visit-about-anchors {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 2vw, 32px);
+}
+.visit-about-anchors button {
+  font: inherit;
+  white-space: nowrap;
+  opacity: 0.72;
+  transition: opacity 0.2s;
+}
+.visit-about-anchors button:hover,
+.visit-about-anchors button:focus-visible {
+  opacity: 1;
+}
+.visit-reading-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  pointer-events: none;
+}
+.visit-reading-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #c3af7b;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.visit-about #about-introduction,
+.visit-about .visit-page-body h2 {
+  scroll-margin-top: 84px;
+}
+.visit-page .visit-reveal {
+  opacity: 0.32;
+  transform: translateY(8px);
+  transition:
+    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.visit-page .visit-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.visit-about .visit-experiences article > span,
+.visit-about .visit-experiences article h3 {
+  transition: color 0.24s ease;
+}
+.visit-about .visit-experiences article:hover > span,
+.visit-about .visit-experiences article:hover h3 {
+  color: #e5c778;
+}
+.visit-about .visit-page-body .visit-reading-hint {
+  margin: 28px 0 0;
+  color: #9da78e;
+  font-size: 11px;
+  opacity: 0.5;
+  transition: opacity 0.32s ease;
+  pointer-events: none;
+}
+.visit-about .visit-page-body .visit-reading-hint.is-hidden {
+  opacity: 0;
+}
+@media (max-width: 760px) {
+  .visit-about-anchors {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visit-page,
+  .desk-panel.visit-page {
+    scroll-behavior: auto;
+  }
+  .visit-page .visit-reveal,
+  .visit-page .visit-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .visit-about .visit-experiences article > span,
+  .visit-about .visit-experiences article h3,
+  .visit-about .visit-page-body .visit-reading-hint {
+    transition: none;
+  }
+}
+
+.visit-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 22px;
+}
+.visit-skill-tags li {
+  font-size: 11px;
+  color: #c7cfb6;
+  background: #293223;
+  border: 1px solid #bbc5a524;
+  padding: 5px 11px;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+
+/* Reading-page completion stays prominent, including repeat visits. */
+.visit-page-end > button.visit-complete-cta {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e5c778a6;
+  background: linear-gradient(135deg, #e3d7af, #cabc8d);
+  color: #25311e;
+  animation: visit-page-cta-halo 2.8s ease-out infinite;
+  transition:
+    transform 0.2s ease,
+    background 0.22s ease;
+}
+.visit-page-end > button.visit-complete-cta::after {
+  content: "";
+  position: absolute;
+  inset: -60% -40%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 245, 214, 0.4) 50%,
+    transparent 80%
+  );
+  pointer-events: none;
+  animation: visit-page-cta-sweep 3.8s ease-in-out infinite;
+}
+.visit-page-end > button.visit-complete-cta:not(:disabled):hover {
+  background: linear-gradient(135deg, #f2e5be, #d7c697);
+  transform: translateY(-1px);
+}
+.visit-page-end > button.visit-complete-cta:not(:disabled):active {
+  transform: scale(0.98);
+}
+.visit-page-end > button.visit-complete-cta:focus-visible {
+  outline: 2px solid #f6e7bc;
+  outline-offset: 5px;
+}
+.visit-page-end > button.visit-complete-cta:disabled,
+.visit-page-end > button.visit-complete-cta:disabled::after {
+  animation: none !important;
+}
+@keyframes visit-page-cta-halo {
+  0% {
+    box-shadow: 0 0 0 0 rgba(216, 216, 183, 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px rgba(216, 216, 183, 0);
+  }
+}
+@keyframes visit-page-cta-sweep {
+  0%,
+  35% {
+    transform: translateX(-120%);
+  }
+  75%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+.visit-page[data-motion="false"] .visit-complete-cta,
+.visit-page[data-motion="false"] .visit-complete-cta::after,
+body:has(.darkroom[data-motion="false"])
+  .visit-page-end
+  > button.visit-complete-cta,
+body:has(.darkroom[data-motion="false"])
+  .visit-page-end
+  > button.visit-complete-cta::after {
+  animation: none !important;
+}
+.visit-page[data-motion="false"] .visit-complete-cta,
+body:has(.darkroom[data-motion="false"])
+  .visit-page-end
+  > button.visit-complete-cta {
+  transition: none !important;
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .visit-page-end > button.visit-complete-cta,
+  .visit-page-end > button.visit-complete-cta::after {
+    animation: none !important;
+  }
+  .visit-page-end > button.visit-complete-cta {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* About-page opening: focus the headings, then reveal the profile naturally. */
+@keyframes visit-about-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+.visit-about .visit-profile > div > p:not(.visit-lead) {
+  animation: visit-about-rise 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.visit-about .visit-profile > div > p:nth-of-type(2) {
+  animation-delay: 0.22s;
+}
+.visit-about .visit-profile > div > p:nth-of-type(3) {
+  animation-delay: 0.34s;
+}
+.visit-about .visit-profile > div > p:nth-of-type(4) {
+  animation-delay: 0.44s;
+}
+.visit-about .visit-profile-portrait {
+  animation: visit-about-rise 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
+}
+.visit-about[data-motion="false"] .visit-profile > div > p:not(.visit-lead),
+.visit-about[data-motion="false"] .visit-profile-portrait {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .visit-about .visit-profile > div > p:not(.visit-lead),
+  .visit-about .visit-profile-portrait {
+    animation: none !important;
+  }
+}
+
+/* About only: a proportional portrait, concise metrics, and an unfolding timeline. */
+.visit-about .visit-profile-portrait {
+  position: relative;
+  width: min(100%, 340px);
+  aspect-ratio: 1080 / 1616;
+  justify-self: end;
+  min-width: 0;
+}
+.visit-profile-portrait > .visit-about-tilted {
+  position: absolute;
+  inset: 0;
+}
+.visit-about-tilted .tilted-card__face {
+  background: #141811;
+}
+.visit-about-tilted .tilted-card__img {
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+.visit-profile-portrait > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.visit-about-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 26px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid #c3c9af26;
+}
+.visit-about-metrics dt {
+  color: #e5c778;
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 400;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.visit-about-metrics dt > span:last-child {
+  font-size: 0.5em;
+  margin-left: 3px;
+}
+.visit-about-metrics dd {
+  margin: 4px 0 0;
+  color: #9da78e;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.visit-about .visit-experiences article {
+  position: relative;
+  border-top: 0;
+}
+.visit-about .visit-experiences article::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #c3af7b88, #c3c9af26 45%, #c3c9af14);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.visit-about .visit-experiences article.is-visible::before {
+  transform: scaleX(1);
+}
+.visit-about .visit-experiences article.visit-reveal {
+  opacity: 0.14;
+  transform: translateY(22px);
+  filter: blur(4px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.visit-about .visit-experiences article.visit-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+.visit-about .visit-experiences article > span {
+  transition: color 0.4s ease 0.15s;
+}
+.visit-about .visit-experiences article.is-visible > span {
+  color: #e5c778;
+}
+@media (max-width: 760px) {
+  .visit-about .visit-profile-portrait {
+    max-width: 240px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .visit-about-metrics {
+    gap: 12px;
+  }
+}
+.visit-about[data-motion="false"] .visit-experiences article::before {
+  transform: scaleX(1);
+  transition: none;
+}
+.visit-about[data-motion="false"] .visit-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+}
+.visit-about[data-motion="false"] .visit-experiences article > span {
+  color: #e5c778;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .visit-about .visit-experiences article::before {
+    transform: scaleX(1);
+    transition: none;
+  }
+  .visit-about .visit-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .visit-about .visit-experiences article > span {
+    color: #e5c778;
+    transition: none;
+  }
+}
+
+/* A two-sided visiting card, retaining readable links on either face. */
+.visit-business-tilted {
+  margin: 55px auto 30px;
+}
+.visit-business-card-front,
+.visit-business-card-back {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 36px 42px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.visit-business-card-front {
+  background: #d6cdb3;
+  color: #394532;
+}
+.visit-business-card-back {
+  background: #1a231b;
+  color: #e6e6d6;
+}
+.visit-business-card-front > p {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  margin: 0;
+}
+.visit-business-card-front h2 {
+  margin: 14px 0 18px;
+  font-size: 35px;
+}
+.visit-business-card-front > a {
+  font-size: clamp(15px, 2vw, 22px);
+  overflow-wrap: anywhere;
+  margin-bottom: 18px;
+}
+.visit-business-card-front > span,
+.visit-business-card-back > p {
+  font-size: 12px;
+}
+.visit-business-card-back .visit-card-message {
+  font-size: clamp(22px, 3vw, 30px);
+  margin: 0 0 16px;
+}
+.visit-card-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 16px;
+  color: #c3af7b;
+  font-size: 13px;
+}
+.visit-business-tilted small {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  font-size: 10px;
+  opacity: 0.65;
+}
+.visit-business-tilted a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.visit-page-body > .visit-skills > article.visit-reveal {
+  opacity: 0.12;
+  transform: translateY(22px);
+  filter: blur(4px);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+.visit-page-body > .visit-skills > article.visit-reveal:nth-child(2) {
+  transition-delay: 0.07s;
+}
+.visit-page-body > .visit-skills > article.visit-reveal:nth-child(3) {
+  transition-delay: 0.14s;
+}
+.visit-page-body > .visit-skills > article.visit-reveal:nth-child(4) {
+  transition-delay: 0.21s;
+}
+.visit-page-body > .visit-skills > article.visit-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: none;
+}
+.visit-skill-tags li {
+  transition: border-color 0.25s ease;
+}
+@media (hover: hover) {
+  .visit-page-body > .visit-skills > article.is-visible:hover {
+    transform: translateY(-4px);
+    border-color: #c3af7b75;
+    background: #262f20;
+    transition-delay: 0s;
+  }
+  .visit-page-body > .visit-skills > article:hover .visit-skill-tags li {
+    border-color: #c3af7b75;
+  }
+}
+@media (max-width: 760px) {
+  .visit-business-tilted {
+    height: 270px !important;
+  }
+  .visit-business-card-front,
+  .visit-business-card-back {
+    padding: 28px 24px;
+  }
+  .visit-business-card-front h2 {
+    font-size: 30px;
+  }
+}
+.visit-page[data-motion="false"] .visit-skills > article.visit-reveal {
+  opacity: 1;
+  transform: none !important;
+  filter: none;
+  transition: none;
+}
+.visit-page[data-motion="false"] .visit-skill-tags li {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .visit-page-body > .visit-skills > article.visit-reveal {
+    opacity: 1;
+    transform: none !important;
+    filter: none;
+    transition: none !important;
+  }
+  .visit-skill-tags li {
+    transition: none;
+  }
+}
